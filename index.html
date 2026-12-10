@@ -4,27 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Martin Lombard — Portfolio BTS Bioqualité</title>
-    <!-- Import du client Supabase -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         :root {
-            --bg-color: #050505;           /* Noir profond */
-            --card-bg: #111111;            /* Gris très sombre pour le contraste des cartes */
+            --bg-color: #050505;
+            --card-bg: #111111;
             --text-main: #f8fafc;
             --text-muted: #9ca3af;
-            --border: #262626;             /* Bordures gris anthracite */
+            --border: #262626;
             --font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             
             /* Codes Couleurs par Catégorie */
-            --color-projet: #3b82f6;       /* Bleu uniforme pour tous les projets */
+            --color-projet: #3b82f6;       /* Bleu pour Projets */
             --badge-projet-bg: #1e3a8a;
             --text-projet: #60a5fa;
 
-            --color-norme: #10b981;        /* Émeraude pour Expériences */
+            --color-norme: #10b981;        /* Vert Émeraude pour Expériences */
             --badge-norme-bg: #064e3b;
             --text-norme: #34d399;
 
-            --color-etudes: #f59e0b;       /* Ambre/Orange pour les Études */
+            --color-etudes: #f59e0b;       /* Orange/Ambre pour Études */
             --badge-etudes-bg: #78350f;
             --text-etudes: #fbbf24;
         }
@@ -381,9 +380,9 @@
             margin-bottom: 8px;
         }
 
-        /* --- HARMONISATION DES COULEURS PAR CATÉGORIE --- */
+        /* --- COULEURS PAR CATÉGORIE --- */
         
-        /* 1. TOUS LES PROJETS (Bleu uniforme) */
+        /* 1. PROJETS (Bleu) */
         .type-projet .timeline-dot { border-color: var(--color-projet); }
         .type-projet .card { border-color: rgba(59, 130, 246, 0.5); }
         .type-projet:hover .card { 
@@ -415,7 +414,7 @@
             color: var(--text-norme); 
         }
 
-        /* 3. ÉTUDES / FORMATION (Ambre / Orange) */
+        /* 3. ÉTUDES / FORMATION (Orange / Ambre) */
         .type-etudes .timeline-dot { border-color: var(--color-etudes); }
         .type-etudes .card { border-color: rgba(245, 158, 11, 0.5); }
         .type-etudes:hover .card { 
@@ -525,20 +524,11 @@
             font-size: 0.95rem;
         }
 
-        /* Adaptabilité Mobile */
         @media (max-width: 768px) {
-            .hero-card {
-                padding: 24px;
-            }
-            .hero-title {
-                font-size: 1.75rem;
-            }
-            .profile-list {
-                grid-template-columns: 1fr;
-            }
-            .card {
-                flex-direction: column-reverse;
-            }
+            .hero-card { padding: 24px; }
+            .hero-title { font-size: 1.75rem; }
+            .profile-list { grid-template-columns: 1fr; }
+            .card { flex-direction: column-reverse; }
             .card-image-wrapper {
                 width: 100%;
                 min-width: 100%;
@@ -623,78 +613,14 @@
                 </div>
             </div>
 
-            <!-- Conteneur Timeline -->
+            <!-- Conteneur Timeline (100% alimenté par Supabase) -->
             <div class="timeline-section" id="timeline-container">
                 <div class="timeline-line"></div>
-
-                <!-- Zone dynamique alimentée par Supabase (Projets & Expériences) -->
                 <div id="supabase-cards">
                     <div class="status-box" id="loading-status">
-                        Chargement des réalisations depuis la base de données...
+                        Chargement du parcours depuis la base de données...
                     </div>
                 </div>
-
-                <!-- Cartes Études (Fixes) -->
-                <div class="timeline-item type-etudes" data-category="etudes">
-                    <div class="timeline-dot"></div>
-                    <div class="card">
-                        <div class="card-content">
-                            <span class="card-tag">📖 Études / Formation</span>
-                            <div class="card-header">
-                                <div>
-                                    <div class="card-title">BTS Bioqualité</div>
-                                    <div class="card-resume">Formation en Alternance (2 ans) — Lycée Honoré de Balzac</div>
-                                </div>
-                                <div class="card-date">2026 — 2028</div>
-                            </div>
-                            <ul class="card-details">
-                                <li><strong>Programme :</strong> Management de la qualité, sécurité sanitaire des aliments (HACCP), microbiologie et bio-industries.</li>
-                            </ul>
-                        </div>
-                        <div class="card-image-wrapper">
-                            <div class="img-decoration">✏️ Parcours Scolaire</div>
-                            <div class="card-school-illustration">
-                                <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-                                    <line x1="9" y1="7" x2="15" y2="7"/>
-                                    <line x1="9" y1="11" x2="15" y2="11"/>
-                                </svg>
-                                <span>Cahier d'Études BTS</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="timeline-item type-etudes" data-category="etudes">
-                    <div class="timeline-dot"></div>
-                    <div class="card">
-                        <div class="card-content">
-                            <span class="card-tag">📖 Études / Formation</span>
-                            <div class="card-header">
-                                <div>
-                                    <div class="card-title">Bac Pro PIPAC</div>
-                                    <div class="card-resume">Procédés de la Maîtrise de l'Eau et des Nuisances</div>
-                                </div>
-                                <div class="card-date">2022 — 2026</div>
-                            </div>
-                            <ul class="card-details">
-                                <li><strong>Programme :</strong> Conduite de procédés industriels, traitement de l'eau, analyses physico-chimiques et hygiène.</li>
-                            </ul>
-                        </div>
-                        <div class="card-image-wrapper">
-                            <div class="img-decoration">🎓 Diplôme & Cahier</div>
-                            <div class="card-school-illustration">
-                                <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                                    <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-                                </svg>
-                                <span>Formation Bac Pro</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
             </div>
         </section>
 
@@ -714,25 +640,49 @@
 
     <script>
         // =========================================================================
-        // 1. CONFIGURATION SUPABASE (À REMPLACER PAR TES PROPRES CLÉS API)
+        // 1. CONFIGURATION SUPABASE (REMPLACE PAR TES PROPRES CLÉS API)
         // =========================================================================
-        const SUPABASE_URL = 'https://qtlywvmdmhnyhothwhqt.supabase.co';
-        const SUPABASE_ANON_KEY = 'sb_publishable_DE8k1X4U5sVuUhn-8a5_0A_cKTC3dlh';
+        const SUPABASE_URL = 'VOTRE_URL_SUPABASE';
+        const SUPABASE_ANON_KEY = 'VOTRE_CLE_ANON_PUBLIQUE';
 
         const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-        // Détection automatique de la décoration et de la catégorie (Expérience vs Projet)
-        function detectCardStyle(projet) {
-            const titreLower = (projet.titre || '').toLowerCase();
-            const roleLower = (projet.role || '').toLowerCase();
+        // Gestion de la couleur, du badge et de l'illustration selon la colonne "categorie"
+        function getCardConfig(item) {
+            const cat = (item.categorie || 'projet').toLowerCase().trim();
+            const titreLower = (item.titre || '').toLowerCase();
 
-            // Si c'est une alternance / expérience qualité principale -> Vert (norme)
-            const isExperience = roleLower.includes('alternant') || titreLower.includes('cauvin');
-            
+            // 1. Catégorie ÉTUDES (Orange)
+            if (cat === 'etudes' || cat === 'etude' || cat === 'formation') {
+                const isBac = titreLower.includes('bac') || (item.image || '').includes('bac');
+                return {
+                    category: 'etudes',
+                    typeClass: 'type-etudes',
+                    tagLabel: '📖 Études / Formation',
+                    badgeDeco: isBac ? '🎓 Diplôme & Cahier' : '✏️ Parcours Scolaire',
+                    isSchoolIcon: true,
+                    schoolType: isBac ? 'bac' : 'bts'
+                };
+            }
+
+            // 2. Catégorie EXPÉRIENCES (Vert)
+            if (cat === 'norme' || cat === 'experience' || cat === 'experiences') {
+                let badgeDeco = '🏢 Expérience Pro';
+                if (titreLower.includes('huile') || titreLower.includes('cauvin')) {
+                    badgeDeco = '🫒 Olives & Qualité';
+                }
+                return {
+                    category: 'norme',
+                    typeClass: 'type-norme',
+                    tagLabel: 'Expériences',
+                    badgeDeco: badgeDeco,
+                    isSchoolIcon: false
+                };
+            }
+
+            // 3. Catégorie PROJETS (Bleu par défaut)
             let badgeDeco = '🔬 Réalisation';
-            if (titreLower.includes('huile') || titreLower.includes('cauvin')) {
-                badgeDeco = '🫒 Olives & Qualité';
-            } else if (titreLower.includes('eau') || titreLower.includes('saur')) {
+            if (titreLower.includes('eau') || titreLower.includes('saur')) {
                 badgeDeco = '🧪 Eau & Analyses';
             } else if (titreLower.includes('pate') || titreLower.includes('pâte')) {
                 badgeDeco = '🍝 Pâtes Artisanales';
@@ -741,14 +691,14 @@
             }
 
             return {
-                category: isExperience ? 'norme' : 'projet',
-                typeClass: isExperience ? 'type-norme' : 'type-projet',
-                tagLabel: isExperience ? 'Expériences' : 'Projet',
-                badgeDeco: badgeDeco
+                category: 'projet',
+                typeClass: 'type-projet',
+                tagLabel: 'Projet',
+                badgeDeco: badgeDeco,
+                isSchoolIcon: false
             };
         }
 
-        // Fonction de sécurisation HTML pour éviter les injections
         function escapeHTML(str) {
             if (!str) return '';
             return str.replace(/[&<>'"]/g, tag => ({
@@ -761,7 +711,7 @@
         }
 
         // =========================================================================
-        // 2. CHARGEMENT DES PROJETS DEPUIS LA TABLE SUPABASE
+        // 2. CHARGEMENT DE TOUTES LES CARTES DEPUIS SUPABASE
         // =========================================================================
         async function chargerProjets() {
             const container = document.getElementById('supabase-cards');
@@ -769,7 +719,7 @@
             if (SUPABASE_URL === 'VOTRE_URL_SUPABASE') {
                 container.innerHTML = `
                     <div class="status-box" style="border-color: #ef4444; color: #fca5a5;">
-                        ⚠️ Configure <strong>SUPABASE_URL</strong> et <strong>SUPABASE_ANON_KEY</strong> dans le script en bas du fichier HTML pour afficher tes cartes.
+                        ⚠️ Configure <strong>SUPABASE_URL</strong> et <strong>SUPABASE_ANON_KEY</strong> en bas du fichier HTML.
                     </div>
                 `;
                 return;
@@ -785,15 +735,13 @@
                 if (error) throw error;
 
                 if (!data || data.length === 0) {
-                    container.innerHTML = `<div class="status-box">Aucun projet publié pour le moment.</div>`;
+                    container.innerHTML = `<div class="status-box">Aucun élément publié pour le moment.</div>`;
                     return;
                 }
 
-                // Génération dynamique des cartes HTML
                 container.innerHTML = data.map(projet => {
-                    const style = detectCardStyle(projet);
+                    const config = getCardConfig(projet);
 
-                    // Construction des détails depuis les colonnes de ta table SQL
                     let detailsHTML = '';
                     if (projet.contexte) detailsHTML += `<li><strong>Contexte :</strong> ${escapeHTML(projet.contexte)}</li>`;
                     if (projet.missions) detailsHTML += `<li><strong>Missions :</strong> ${escapeHTML(projet.missions)}</li>`;
@@ -801,20 +749,34 @@
                     if (projet.role)     detailsHTML += `<li><strong>Rôle :</strong> ${escapeHTML(projet.role)}</li>`;
                     if (projet.resultat) detailsHTML += `<li><strong>Résultat :</strong> ${escapeHTML(projet.resultat)}</li>`;
 
-                    // Bloc image à droite si une image est renseignée
-                    const imageHTML = projet.image ? `
-                        <div class="card-image-wrapper">
-                            <div class="img-decoration">${style.badgeDeco}</div>
-                            <img src="${escapeHTML(projet.image)}" alt="${escapeHTML(projet.titre)}" class="card-image" onerror="this.parentElement.style.display='none'">
-                        </div>
-                    ` : '';
+                    // Bloc visuel à droite : illustration vectorielle pour les études, ou photo pour les projets/expériences
+                    let rightMediaHTML = '';
+                    if (config.isSchoolIcon && (!projet.image || projet.image.startsWith('etudes-'))) {
+                        const svgIcon = config.schoolType === 'bac'
+                            ? `<svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg><span>Formation Bac Pro</span>`
+                            : `<svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/></svg><span>Cahier d'Études BTS</span>`;
+
+                        rightMediaHTML = `
+                            <div class="card-image-wrapper">
+                                <div class="img-decoration">${config.badgeDeco}</div>
+                                <div class="card-school-illustration">${svgIcon}</div>
+                            </div>
+                        `;
+                    } else if (projet.image) {
+                        rightMediaHTML = `
+                            <div class="card-image-wrapper">
+                                <div class="img-decoration">${config.badgeDeco}</div>
+                                <img src="${escapeHTML(projet.image)}" alt="${escapeHTML(projet.titre)}" class="card-image" onerror="this.parentElement.style.display='none'">
+                            </div>
+                        `;
+                    }
 
                     return `
-                        <div class="timeline-item ${style.typeClass}" data-category="${style.category}">
+                        <div class="timeline-item ${config.typeClass}" data-category="${config.category}">
                             <div class="timeline-dot"></div>
                             <div class="card">
                                 <div class="card-content">
-                                    <span class="card-tag">${style.tagLabel}</span>
+                                    <span class="card-tag">${config.tagLabel}</span>
                                     <div class="card-header">
                                         <div>
                                             <div class="card-title">${escapeHTML(projet.titre)}</div>
@@ -826,7 +788,7 @@
                                         ${detailsHTML}
                                     </ul>
                                 </div>
-                                ${imageHTML}
+                                ${rightMediaHTML}
                             </div>
                         </div>
                     `;
@@ -843,7 +805,7 @@
         }
 
         // =========================================================================
-        // 3. LOGIQUE DES FILTRES (FONCTIONNE SUR LES CARTES DYNAMIQUES ET FIXES)
+        // 3. FILTRES INTERACTIFS
         // =========================================================================
         document.addEventListener('DOMContentLoaded', () => {
             chargerProjets();
