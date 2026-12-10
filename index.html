@@ -13,22 +13,18 @@
             --border: #262626;             /* Bordures gris anthracite */
             --font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             
-            /* Codes Couleurs Globaux */
-            --color-projet: #3b82f6;       /* Bleu */
-            --color-norme: #10b981;        /* Émeraude */
-            --color-etudes: #f59e0b;       /* Ambre/Orange */
+            /* Codes Couleurs par Catégorie */
+            --color-projet: #3b82f6;       /* Bleu uniforme pour tous les projets */
+            --badge-projet-bg: #1e3a8a;
+            --text-projet: #60a5fa;
 
-            /* Couleurs Spécifiques par Carte */
-            --card-huile-border: #15803d;  /* Vert foncé */
-            --card-huile-badge: #14532d;
-            --card-saur-border: #2563eb;   /* Bleu Eau */
-            --card-saur-badge: #1e3a8a;
-            --card-pates-border: #eab308;  /* Jaune */
-            --card-pates-badge: #854d0e;
-            --card-guyane-border: #ef4444; /* Rouge */
-            --card-guyane-badge: #991b1b;
-            --card-etudes-border: #f59e0b; /* Orange/Ambre */
-            --card-etudes-badge: #78350f;
+            --color-norme: #10b981;        /* Émeraude pour Normes & Qualité */
+            --badge-norme-bg: #064e3b;
+            --text-norme: #34d399;
+
+            --color-etudes: #f59e0b;       /* Ambre/Orange pour les Études */
+            --badge-etudes-bg: #78350f;
+            --text-etudes: #fbbf24;
         }
 
         * {
@@ -76,11 +72,11 @@
             font-weight: 700;
             font-size: 1.2rem;
             letter-spacing: -0.5px;
-            color: #ef4444; /* Rouge */
+            color: #ef4444;
         }
 
         .logo span {
-            color: #ef4444; /* Rouge */
+            color: #ef4444;
         }
 
         .nav-links {
@@ -249,7 +245,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            transition: transform 0.2s ease, border-color 0.2s ease;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .card:hover {
@@ -292,7 +288,7 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            color: #fbbf24;
+            color: var(--text-etudes);
             text-align: center;
             padding: 10px;
         }
@@ -310,8 +306,8 @@
         /* Badges / Décorations autour de l'image */
         .img-decoration {
             position: absolute;
-            top: -10px;
-            left: -10px;
+            top: 10px;
+            left: 10px;
             background-color: #0a0a0a;
             border: 1px solid var(--border);
             border-radius: 20px;
@@ -320,7 +316,7 @@
             display: flex;
             align-items: center;
             gap: 4px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.7);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.8);
             z-index: 5;
             font-weight: 600;
         }
@@ -338,37 +334,55 @@
             margin-bottom: 8px;
         }
 
-        /* --- COULEURS SPÉCIFIQUES --- */
+        /* --- HARMONISATION DES COULEURS PAR CATÉGORIE --- */
         
-        /* 1. Huile Cauvin (Vert foncé) */
-        .card-huile { border-color: var(--card-huile-border); }
-        .card-huile .timeline-dot { border-color: var(--card-huile-border); }
-        .card-huile .card-tag { background-color: var(--card-huile-badge); color: #4ade80; }
-        .card-huile .img-decoration { border-color: var(--card-huile-border); color: #4ade80; }
+        /* 1. TOUS LES PROJETS (Bleu uniforme) */
+        .type-projet .timeline-dot { border-color: var(--color-projet); }
+        .type-projet .card { border-color: rgba(59, 130, 246, 0.5); }
+        .type-projet:hover .card { 
+            border-color: var(--color-projet); 
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.15);
+        }
+        .type-projet .card-tag { 
+            background-color: var(--badge-projet-bg); 
+            color: var(--text-projet); 
+        }
+        .type-projet .img-decoration { 
+            border-color: var(--color-projet); 
+            color: var(--text-projet); 
+        }
 
-        /* 2. Saur (Bleu Eau) */
-        .card-saur { border-color: var(--card-saur-border); }
-        .card-saur .timeline-dot { border-color: var(--card-saur-border); }
-        .card-saur .card-tag { background-color: var(--card-saur-badge); color: #60a5fa; }
-        .card-saur .img-decoration { border-color: var(--card-saur-border); color: #60a5fa; }
+        /* 2. NORMES & QUALITÉ (Vert Émeraude) */
+        .type-norme .timeline-dot { border-color: var(--color-norme); }
+        .type-norme .card { border-color: rgba(16, 185, 129, 0.5); }
+        .type-norme:hover .card { 
+            border-color: var(--color-norme); 
+            box-shadow: 0 4px 20px rgba(16, 185, 129, 0.15);
+        }
+        .type-norme .card-tag { 
+            background-color: var(--badge-norme-bg); 
+            color: var(--text-norme); 
+        }
+        .type-norme .img-decoration { 
+            border-color: var(--color-norme); 
+            color: var(--text-norme); 
+        }
 
-        /* 3. Pâtes Fraîches (Jaune) */
-        .card-pates { border-color: var(--card-pates-border); }
-        .card-pates .timeline-dot { border-color: var(--card-pates-border); }
-        .card-pates .card-tag { background-color: var(--card-pates-badge); color: #fde047; }
-        .card-pates .img-decoration { border-color: var(--card-pates-border); color: #fde047; }
-
-        /* 4. Jus Locaux Guyane (Rouge) */
-        .card-guyane { border-color: var(--card-guyane-border); }
-        .card-guyane .timeline-dot { border-color: var(--card-guyane-border); }
-        .card-guyane .card-tag { background-color: var(--card-guyane-badge); color: #fca5a5; }
-        .card-guyane .img-decoration { border-color: var(--card-guyane-border); color: #fca5a5; }
-
-        /* Cartes Études / Formation (Ambre) */
-        .type-etudes .card { border-color: var(--card-etudes-border); }
-        .type-etudes .timeline-dot { border-color: var(--card-etudes-border); }
-        .type-etudes .card-tag { background-color: var(--card-etudes-badge); color: #fbbf24; }
-        .type-etudes .img-decoration { border-color: var(--card-etudes-border); color: #fbbf24; }
+        /* 3. ÉTUDES / FORMATION (Ambre / Orange) */
+        .type-etudes .timeline-dot { border-color: var(--color-etudes); }
+        .type-etudes .card { border-color: rgba(245, 158, 11, 0.5); }
+        .type-etudes:hover .card { 
+            border-color: var(--color-etudes); 
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.15);
+        }
+        .type-etudes .card-tag { 
+            background-color: var(--badge-etudes-bg); 
+            color: var(--text-etudes); 
+        }
+        .type-etudes .img-decoration { 
+            border-color: var(--color-etudes); 
+            color: var(--text-etudes); 
+        }
 
         .card-header {
             display: flex;
@@ -458,10 +472,6 @@
                 border-left: none;
                 border-bottom: 1px solid var(--border);
             }
-            .img-decoration {
-                top: 10px;
-                left: 10px;
-            }
             h1 { font-size: 2rem; }
             .timeline-line { left: 15px; }
             .timeline-dot { left: 6px; }
@@ -528,8 +538,8 @@
             <div class="timeline-section">
                 <div class="timeline-line"></div>
 
-                <!-- 1. Huile Cauvin (VERT FONCÉ) -->
-                <div class="timeline-item type-norme card-huile" data-category="norme">
+                <!-- 1. Huile Cauvin (NORMES & QUALITÉ - VERT) -->
+                <div class="timeline-item type-norme" data-category="norme">
                     <div class="timeline-dot"></div>
                     <div class="card">
                         <div class="card-content">
@@ -556,14 +566,12 @@
                     </div>
                 </div>
 
-                <!-- 2. BTS Bioqualité (ÉTUDES) -->
+                <!-- 2. BTS Bioqualité (ÉTUDES - AMBRE) -->
                 <div class="timeline-item type-etudes" data-category="etudes">
                     <div class="timeline-dot"></div>
                     <div class="card">
                         <div class="card-content">
-                            <span class="card-tag">
-                                📖 Études / Formation
-                            </span>
+                            <span class="card-tag">📖 Études / Formation</span>
                             <div class="card-header">
                                 <div>
                                     <div class="card-title">BTS Bioqualité</div>
@@ -592,14 +600,12 @@
                     </div>
                 </div>
 
-                <!-- 3. Bac Pro PIPAC (ÉTUDES) -->
+                <!-- 3. Bac Pro PIPAC (ÉTUDES - AMBRE) -->
                 <div class="timeline-item type-etudes" data-category="etudes">
                     <div class="timeline-dot"></div>
                     <div class="card">
                         <div class="card-content">
-                            <span class="card-tag">
-                                📖 Études / Formation
-                            </span>
+                            <span class="card-tag">📖 Études / Formation</span>
                             <div class="card-header">
                                 <div>
                                     <div class="card-title">Bac Pro PIPAC</div>
@@ -626,8 +632,8 @@
                     </div>
                 </div>
 
-                <!-- 4. Stage Saur (BLEU) -->
-                <div class="timeline-item type-projet card-saur" data-category="projet">
+                <!-- 4. Stage Saur (PROJET - BLEU) -->
+                <div class="timeline-item type-projet" data-category="projet">
                     <div class="timeline-dot"></div>
                     <div class="card">
                         <div class="card-content">
@@ -653,8 +659,8 @@
                     </div>
                 </div>
 
-                <!-- 5. Pâtes Fraîches (JAUNE) -->
-                <div class="timeline-item type-projet card-pates" data-category="projet">
+                <!-- 5. Pâtes Fraîches (PROJET - BLEU) -->
+                <div class="timeline-item type-projet" data-category="projet">
                     <div class="timeline-dot"></div>
                     <div class="card">
                         <div class="card-content">
@@ -680,8 +686,8 @@
                     </div>
                 </div>
 
-                <!-- 6. Jus Exotiques Guyane (ROUGE) -->
-                <div class="timeline-item type-projet card-guyane" data-category="projet">
+                <!-- 6. Jus Exotiques Guyane (PROJET - BLEU) -->
+                <div class="timeline-item type-projet" data-category="projet">
                     <div class="timeline-dot"></div>
                     <div class="card">
                         <div class="card-content">
