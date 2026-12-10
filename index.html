@@ -96,39 +96,85 @@
             color: var(--text-main);
         }
 
-        /* Hero */
+        /* Grande Carte de Présentation (Hero Card) */
         .hero {
-            padding: 60px 0 40px 0;
+            padding: 40px 0 30px 0;
+        }
+
+        .hero-card {
+            background: linear-gradient(145deg, #141414 0%, #0d0d0d 100%);
+            border: 1px solid #333333;
+            border-left: 4px solid #ef4444;
+            border-radius: 16px;
+            padding: 36px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+        }
+
+        .hero-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 18px;
+        }
+
+        .hero-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--text-main);
+        }
+
+        .hero-title span {
+            color: #ef4444;
         }
 
         .badge {
             display: inline-block;
-            padding: 4px 12px;
+            padding: 6px 14px;
             background-color: rgba(16, 185, 129, 0.12);
             color: var(--color-norme);
-            border: 1px solid rgba(16, 185, 129, 0.25);
+            border: 1px solid rgba(16, 185, 129, 0.3);
             border-radius: 20px;
             font-size: 0.85rem;
-            font-weight: 500;
-            margin-bottom: 16px;
+            font-weight: 600;
         }
 
-        h1 {
-            font-size: 2.5rem;
-            line-height: 1.2;
-            margin-bottom: 12px;
+        .hero-subtitle {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .profile-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 14px;
+        }
+
+        .profile-list li {
+            position: relative;
+            padding-left: 22px;
+            font-size: 0.98rem;
+            color: var(--text-main);
+        }
+
+        .profile-list li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: #ef4444;
             font-weight: 800;
         }
 
-        .subtitle {
-            font-size: 1.1rem;
+        .profile-list strong {
             color: var(--text-muted);
-            margin-bottom: 16px;
-        }
-
-        .location {
-            color: var(--text-muted);
-            font-size: 0.9rem;
+            font-weight: 600;
+            margin-right: 4px;
         }
 
         /* Filtres */
@@ -462,6 +508,15 @@
 
         /* Adaptabilité Mobile */
         @media (max-width: 768px) {
+            .hero-card {
+                padding: 24px;
+            }
+            .hero-title {
+                font-size: 1.75rem;
+            }
+            .profile-list {
+                grid-template-columns: 1fr;
+            }
             .card {
                 flex-direction: column-reverse;
             }
@@ -472,7 +527,6 @@
                 border-left: none;
                 border-bottom: 1px solid var(--border);
             }
-            h1 { font-size: 2rem; }
             .timeline-line { left: 15px; }
             .timeline-dot { left: 6px; }
             .timeline-item { padding-left: 40px; }
@@ -487,7 +541,7 @@
             <nav>
                 <div class="logo">Martin <span>Lombard</span></div>
                 <ul class="nav-links">
-                    <li><a href="#about">À propos</a></li>
+                    <li><a href="#about">Profil</a></li>
                     <li><a href="#timeline">Parcours</a></li>
                     <li><a href="#skills">Compétences</a></li>
                 </ul>
@@ -496,14 +550,29 @@
     </header>
 
     <main class="container">
-        <!-- Hero Section -->
+        <!-- Grande Carte de Présentation -->
         <section class="hero" id="about">
-            <span class="badge">Étudiant BTS Bioqualité — 19 ans</span>
-            <h1>Spécialiste de la conformité et du contrôle qualité agroalimentaire</h1>
-            <p class="subtitle">
-                Mon parcours combine la production agroalimentaire, la maîtrise de l'eau et le contrôle qualité strict en entreprise.
-            </p>
-            <div class="location">📍 Nîmes, France</div>
+            <div class="hero-card">
+                <div class="hero-header">
+                    <h1 class="hero-title"><span>Martin Lombard</span></h1>
+                    <span class="badge">Alternant Qualité Agroalimentaire</span>
+                </div>
+                
+                <p class="hero-subtitle">
+                    Spécialiste de la conformité, des analyses physico-chimiques et du contrôle qualité en industrie agroalimentaire et maîtrise de l'eau.
+                </p>
+
+                <ul class="profile-list">
+                    <li><strong>Âge :</strong> 19 ans</li>
+                    <li><strong>Localisation :</strong> Nîmes, France (30)</li>
+                    <li><strong>Formation actuelle :</strong> BTS Bioqualité (2026 — 2028)</li>
+                    <li><strong>Diplôme précédent :</strong> Bac Pro PIPAC (2022 — 2026)</li>
+                    <li><strong>Milieu professionnel :</strong> Agroalimentaire, Qualité & Eau</li>
+                    <li><strong>Entreprise actuelle :</strong> Huile Cauvin (Saint-Gilles)</li>
+                    <li><strong>Expériences clés :</strong> Analyse d'eau (Saur), Jus locaux (Guyane), Pâtes fraîches</li>
+                    <li><strong>Objectif :</strong> Maîtrise des normes d'hygiène, conformité & sécurité alimentaire</li>
+                </ul>
+            </div>
         </section>
 
         <!-- Timeline Section -->
