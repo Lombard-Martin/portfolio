@@ -4,6 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Martin Lombard — Portfolio BTS Bioqualité</title>
+
+    <!-- Configuration PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#050505">
+    <link rel="apple-touch-icon" href="img/icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="M. Lombard">
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         :root {
@@ -805,7 +814,7 @@
         }
 
         // =========================================================================
-        // 3. FILTRES INTERACTIFS
+        // 3. FILTRES INTERACTIFS & ENREGISTREMENT DU SERVICE WORKER (PWA)
         // =========================================================================
         document.addEventListener('DOMContentLoaded', () => {
             chargerProjets();
@@ -830,6 +839,15 @@
                 });
             });
         });
+
+        // Enregistrement du Service Worker avec chemin relatif
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js', { scope: './' })
+                    .then(reg => console.log('Service Worker enregistré :', reg.scope))
+                    .catch(err => console.error('Erreur Service Worker :', err));
+            });
+        }
     </script>
 </body>
 </html>
